@@ -13,7 +13,7 @@ if ($status === 'success' || $action === 'success') {
 }
 
 $isSuccess = false;
-$cart_items = $_SESSION['cart'] ?? [];
+$cart_items = (new CartItem())->getSessionItems();
 $cartItems = $cart_items;
 
 if (empty($cart_items)) {
@@ -168,8 +168,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' || $action === 'process') {
                 }
             }
 
-            // 7. Xoá giỏ hàng sau khi đặt thành công
-            unset($_SESSION['cart']);
+            // 7. Xoá giỏ hàng sau khi đặt thành công (Session + bảng cart_items)
+            (new CartItem())->clearSession();
             $_SESSION['order_success_id'] = $newOrderId;
 
             // 8. Chuyển hướng tới trang thông báo thành công

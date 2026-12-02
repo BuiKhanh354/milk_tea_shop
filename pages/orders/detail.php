@@ -51,8 +51,8 @@ if ($current_step_index === false) $current_step_index = -1;
 
                     <!-- Timeline Tracking -->
                     <div class="card border-0 rounded-0 shadow-sm mb-4">
-                        <div class="card-body p-4 p-lg-5">
-                            <div class="order-timeline position-relative">
+                        <div class="card-body p-3 p-md-4 p-lg-5">
+                            <div class="order-timeline position-relative overflow-x-auto pb-1">
                                 <div class="progress position-absolute account-style-fb7ddd">
                                     <?php 
                                         $progress_width = 0;
@@ -63,7 +63,7 @@ if ($current_step_index === false) $current_step_index = -1;
                                     <div class="progress-bar bg-sage" role="progressbar" style="width: <?= $progress_width ?>%" aria-valuenow="<?= $progress_width ?>" aria-valuemin="0" aria-valuemax="100"></div>
                                 </div>
                                 
-                                <div class="d-flex justify-content-between position-relative z-2">
+                                <div class="d-flex justify-content-between position-relative z-2" style="min-width: 340px;">
                                     <?php foreach ($timeline_keys as $index => $step_key): ?>
                                         <?php 
                                             $step_class = 'text-muted';
@@ -80,8 +80,8 @@ if ($current_step_index === false) $current_step_index = -1;
                                                 $icon_color = 'text-white';
                                             }
                                         ?>
-                                        <div class="text-center account-style-f6f6b1">
-                                            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2 border border-2 <?= $icon_bg ?> <?= $icon_color ?>" style="width: 50px; height: 50px;">
+                                        <div class="text-center account-style-f6f6b1 px-1">
+                                            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2 border border-2 <?= $icon_bg ?> <?= $icon_color ?>" style="width: 42px; height: 42px;">
                                                 <?php if ($step_key === 'pending'): ?> <i class="fa-regular fa-clipboard"></i>
                                                 <?php elseif ($step_key === 'confirmed'): ?> <i class="fa-solid fa-check"></i>
                                                 <?php elseif ($step_key === 'preparing'): ?> <i class="fa-solid fa-blender"></i>
@@ -89,7 +89,7 @@ if ($current_step_index === false) $current_step_index = -1;
                                                 <?php else: ?> <i class="fa-solid fa-house-chimney"></i>
                                                 <?php endif; ?>
                                             </div>
-                                            <div class="small <?= $step_class ?>"><?= $timeline_labels[$index] ?></div>
+                                            <div class="small <?= $step_class ?>" style="font-size: 0.75rem;"><?= $timeline_labels[$index] ?></div>
                                         </div>
                                     <?php endforeach; ?>
                                 </div>
@@ -102,31 +102,31 @@ if ($current_step_index === false) $current_step_index = -1;
                         <!-- Items -->
                         <div class="col-lg-7">
                             <div class="card border-0 rounded-0 shadow-sm h-100">
-                                <div class="card-header bg-white border-bottom border-sage border-opacity-25 p-4">
+                                <div class="card-header bg-white border-bottom border-sage border-opacity-25 p-3 p-md-4">
                                     <h6 class="font-serif fw-bold text-forest mb-0">ĐẶT HÀNG</h6>
                                 </div>
                                 <div class="card-body p-0">
                                     <ul class="list-group list-group-flush">
                                         <?php foreach ($order['items'] as $item): ?>
-                                        <li class="list-group-item p-4 border-sage border-opacity-25">
-                                            <div class="d-flex gap-3">
-                                                <img src="<?= e($item['image']) ?>" alt="<?= e($item['name']) ?>" class="rounded-1 object-fit-cover" width="80" height="80">
-                                                <div class="flex-grow-1">
-                                                    <h6 class="fw-bold text-dark mb-1"><?= e($item['name']) ?></h6>
+                                        <li class="list-group-item p-3 p-md-4 border-sage border-opacity-25">
+                                            <div class="d-flex gap-3 align-items-start">
+                                                <img src="<?= e($item['image']) ?>" alt="<?= e($item['name']) ?>" class="rounded-1 object-fit-cover flex-shrink-0" width="68" height="68">
+                                                <div class="flex-grow-1 min-w-0">
+                                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                                        <h6 class="fw-bold text-dark mb-0"><?= e($item['name']) ?></h6>
+                                                        <span class="fw-bold text-caramel text-nowrap"><?= e($item['price']) ?></span>
+                                                    </div>
                                                     <div class="small text-muted mb-2">
-                                                        Size: <?= e($item['size']) ?> | Đường: <?= e($item['sugar']) ?> | Đá: <?= e($item['ice']) ?> <br>
+                                                        Size: <?= e($item['size']) ?> | Đường: <?= e($item['sugar']) ?> | Đá: <?= e($item['ice']) ?><br>
                                                         Topping: <?= e($item['toppings']) ?>
                                                     </div>
-                                                    <div class="d-flex justify-content-between align-items-center mt-2">
-                                                        <span class="small fw-medium">Qty: <?= (int)$item['quantity'] ?></span>
-                                                        <div class="d-flex align-items-center gap-3">
-                                                            <?php if (!empty($item['product_id']) && ($order['status'] === 'Hoàn thành' || strtolower($order['status']) === 'completed')): ?>
-                                                                <a href="<?= e(url('product-detail', ['id' => $item['product_id']])) ?>#review-form" class="btn btn-outline-forest btn-sm py-1 px-2 rounded-0 small text-decoration-none">
-                                                                    <i class="fa-regular fa-star me-1 text-caramel"></i>Đánh giá món
-                                                                </a>
-                                                            <?php endif; ?>
-                                                            <span class="fw-bold text-caramel"><?= e($item['price']) ?></span>
-                                                        </div>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
+                                                        <span class="small fw-medium text-muted">Số lượng: <?= (int)$item['quantity'] ?></span>
+                                                        <?php if (!empty($item['product_id']) && ($order['status'] === 'Hoàn thành' || strtolower($order['status']) === 'completed')): ?>
+                                                            <a href="<?= e(url('product-detail', ['id' => $item['product_id']])) ?>#review-form" class="btn btn-outline-forest btn-sm py-1 px-2 rounded-0 small text-decoration-none">
+                                                                <i class="fa-regular fa-star me-1 text-caramel"></i>Đánh giá món
+                                                            </a>
+                                                        <?php endif; ?>
                                                     </div>
                                                 </div>
                                             </div>

@@ -86,42 +86,31 @@ if ($action === 'add' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         sort($toppingIds);
         $cartId = md5($productId . '_' . ($sizeName ?: ($sizeId ?? '')) . '_' . ($sugarName ?: ($sugarId ?? '')) . '_' . ($iceName ?: ($iceId ?? '')) . '_' . $temperature . '_' . implode('-', $toppingIds));
 
-        if (!isset($_SESSION['cart']) || !is_array($_SESSION['cart'])) {
-            $_SESSION['cart'] = [];
-        }
+        $cartModel->addToSession([
+            'cart_id'      => $cartId,
+            'item_key'     => $cartId,
+            'product_id'   => $product['id'],
+            'product_name' => $product['name'],
+            'name'         => $product['name'],
+            'image'        => product_image($product['image']),
+            'base_price'   => $basePrice,
+            'size'         => $sizeName ?: 'Tiêu chuẩn',
+            'size_name'    => $sizeName ?: 'Tiêu chuẩn',
+            'size_id'      => $sizeId,
+            'temperature'  => $temperature,
+            'sugar'        => $sugarName,
+            'sugar_name'   => $sugarName ?: 'Tiêu chuẩn',
+            'sugar_id'     => $sugarId,
+            'ice'          => $iceName,
+            'ice_name'     => $iceName ?: 'Tiêu chuẩn',
+            'ice_id'       => $iceId,
+            'toppings'     => $selectedToppings,
+            'unit_price'   => $unitPrice,
+            'total_price'  => $unitPrice,
+            'quantity'     => $quantity,
+        ]);
 
-        if (isset($_SESSION['cart'][$cartId])) {
-            $_SESSION['cart'][$cartId]['quantity'] += $quantity;
-        } else {
-            $_SESSION['cart'][$cartId] = [
-                'cart_id'      => $cartId,
-                'item_key'     => $cartId,
-                'product_id'   => $product['id'],
-                'product_name' => $product['name'],
-                'name'         => $product['name'],
-                'image'        => product_image($product['image']),
-                'base_price'   => $basePrice,
-                'size'         => $sizeName ?: 'Tiêu chuẩn',
-                'size_name'    => $sizeName ?: 'Tiêu chuẩn',
-                'size_id'      => $sizeId,
-                'temperature'  => $temperature,
-                'sugar'        => $sugarName,
-                'sugar_name'   => $sugarName ?: 'Tiêu chuẩn',
-                'sugar_id'     => $sugarId,
-                'ice'          => $iceName,
-                'ice_name'     => $iceName ?: 'Tiêu chuẩn',
-                'ice_id'       => $iceId,
-                'toppings'     => $selectedToppings,
-                'unit_price'   => $unitPrice,
-                'total_price'  => $unitPrice,
-                'quantity'     => $quantity,
-            ];
-        }
-
-        $cartCount = 0;
-        foreach ($_SESSION['cart'] as $it) {
-            $cartCount += $it['quantity'] ?? 1;
-        }
+        $cartCount = $cartModel->getSessionCount();
 
         if ($isAjax) {
             header('Content-Type: application/json; charset=utf-8');
